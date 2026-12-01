@@ -1,0 +1,5 @@
+model,mae_mw,rmse_mw,mape_pct,r2,conformal_coverage_90,interval_width_mw,inference_ms_per_1k
+PyTorch TemporalNet,106.16,133.8,2.44,0.9538,0.9313,640.7,5.64
+LightGBM,123.9,156.28,2.82,0.9415,0.9251,824.7,14.95
+Ridge Regression,151.24,189.63,3.47,0.91,0.9173,670.2,2.4
+Seasonal Naïve (t-168h),382.71,500.93,8.37,0.4611,0.867,2426.1,0.07

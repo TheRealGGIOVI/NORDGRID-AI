@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nordgrid-ai"
+version = "1.0.0"
+description = "Nordic Renewable Grid Forecasting, Conformal Uncertainty, Explainability & Anomaly Detection Platform (NO1 Oslo)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Giovanni Giove (TheRealGGIOVI)" }]
+dependencies = [
+  "numpy>=1.26,<3.0",
+  "pandas>=2.2,<3.0",
+  "scipy>=1.13,<2.0",
+  "scikit-learn>=1.5,<2.0",
+  "lightgbm>=4.5,<5.0",
+  "torch>=2.3,<3.0",
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.32,<1.0",
+  "pydantic>=2.9,<3.0",
+  "httpx>=0.27,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
