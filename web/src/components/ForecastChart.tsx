@@ -8,9 +8,9 @@ type Props = {
   showNaive: boolean;
 };
 
-const W = 920;
-const H = 330;
-const PAD = { top: 20, right: 20, bottom: 38, left: 60 };
+const W = 900;
+const H = 315;
+const PAD = { top: 18, right: 18, bottom: 34, left: 56 };
 
 function formatHour(iso: string): string {
   const d = new Date(iso);
@@ -61,33 +61,31 @@ export function ForecastChart({ series, showActual, showPyTorch, showNaive }: Pr
 
   return (
     <div className="relative">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-        <div className="flex flex-wrap items-center gap-4 text-zinc-600">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#f95716]" /> LightGBM Scenario Forecast
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#e5ecea] pb-2.5 font-mono text-[11px] text-[#4c646b]">
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="inline-flex items-center gap-1.5 font-medium text-[#14262b]">
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#0d6b63]" /> Scenario Forecast
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-3 rounded-xs bg-orange-500/20 ring-1 ring-orange-400/50" /> 90% Split Conformal Band
+            <span className="h-2.5 w-3 rounded-xs bg-[#0d6b63]/18 ring-1 ring-[#0d6b63]/35" /> 90% Conformal Band
           </span>
           {showActual && (
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-0.5 w-3.5 bg-zinc-900" /> Actual NO1 Load
+              <span className="h-0.5 w-3.5 bg-[#14262b]" /> Realized NO1 Load
             </span>
           )}
           {showPyTorch && (
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-0.5 w-3.5 bg-[#0284c7]" /> PyTorch TemporalNet
+              <span className="h-0.5 w-3.5 bg-[#2b5d8c]" /> PyTorch TemporalNet
             </span>
           )}
           {showNaive && (
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-0.5 w-3.5 border-b border-dashed border-zinc-400" /> Seasonal Naïve (t-168h)
+              <span className="h-0.5 w-3.5 border-b border-dashed border-[#85999f]" /> Seasonal Naïve (t-168h)
             </span>
           )}
         </div>
-        <span className="text-[11px] text-zinc-500">
-          Hover chart to inspect hourly conformal bounds
-        </span>
+        <span className="text-[11px] text-[#647b82]">Move cursor over chart to sample hourly window</span>
       </div>
 
       <svg
@@ -100,12 +98,12 @@ export function ForecastChart({ series, showActual, showPyTorch, showNaive }: Pr
           const y = toY(val);
           return (
             <g key={k}>
-              <line x1={PAD.left} y1={y} x2={W - PAD.right} y2={y} stroke="#e4e4e7" strokeDasharray="3 3" />
+              <line x1={PAD.left} y1={y} x2={W - PAD.right} y2={y} stroke="#dde5e3" strokeDasharray="3 3" />
               <text
                 x={PAD.left - 8}
                 y={y + 4}
                 textAnchor="end"
-                className="fill-zinc-500 font-mono text-[10px]"
+                className="fill-[#647b82] font-mono text-[10px]"
               >
                 {Math.round(val)}
               </text>
@@ -120,44 +118,34 @@ export function ForecastChart({ series, showActual, showPyTorch, showNaive }: Pr
             <text
               key={p.timestamp}
               x={x}
-              y={H - 12}
+              y={H - 10}
               textAnchor="middle"
-              className="fill-zinc-500 font-mono text-[10px]"
+              className="fill-[#647b82] font-mono text-[10px]"
             >
               {formatHour(p.timestamp).slice(7)}
             </text>
           );
         })}
 
-        <path d={bandPath} fill="rgba(249, 87, 22, 0.14)" />
+        <path d={bandPath} fill="rgba(13, 107, 99, 0.13)" />
 
         {showNaive && (
           <path
             d={buildPath((p) => p.naiveMw)}
             fill="none"
-            stroke="#a1a1aa"
-            strokeWidth={1.5}
+            stroke="#8da0a6"
+            strokeWidth={1.4}
             strokeDasharray="4 4"
           />
         )}
         {showPyTorch && (
-          <path
-            d={buildPath((p) => p.pytorchMw)}
-            fill="none"
-            stroke="#0284c7"
-            strokeWidth={2}
-          />
+          <path d={buildPath((p) => p.pytorchMw)} fill="none" stroke="#2b5d8c" strokeWidth={1.9} />
         )}
         {showActual && (
-          <path
-            d={buildPath((p) => p.actualMw)}
-            fill="none"
-            stroke="#18181b"
-            strokeWidth={1.8}
-          />
+          <path d={buildPath((p) => p.actualMw)} fill="none" stroke="#14262b" strokeWidth={1.75} />
         )}
 
-        <path d={buildPath((p) => p.scenarioMw)} fill="none" stroke="#f95716" strokeWidth={2.5} />
+        <path d={buildPath((p) => p.scenarioMw)} fill="none" stroke="#0d6b63" strokeWidth={2.5} />
 
         {series.map((p, i) =>
           p.severity !== "normal" ? (
@@ -166,8 +154,8 @@ export function ForecastChart({ series, showActual, showPyTorch, showNaive }: Pr
               cx={toX(i)}
               cy={toY(p.scenarioMw)}
               r={p.severity === "critical" ? 5 : 3.8}
-              fill={p.severity === "critical" ? "#dc2626" : "#f59e0b"}
-              stroke="#ffffff"
+              fill={p.severity === "critical" ? "#b84a27" : "#b7791f"}
+              stroke="#fafcfb"
               strokeWidth={1.5}
             />
           ) : null,
@@ -178,16 +166,16 @@ export function ForecastChart({ series, showActual, showPyTorch, showNaive }: Pr
           y1={PAD.top}
           x2={toX(activeIdx)}
           y2={H - PAD.bottom}
-          stroke="#141417"
-          strokeOpacity={0.25}
+          stroke="#0f2429"
+          strokeOpacity={0.28}
           strokeDasharray="3 3"
         />
         <circle
           cx={toX(activeIdx)}
           cy={toY(activePoint.scenarioMw)}
           r={4.5}
-          fill="#f95716"
-          stroke="#ffffff"
+          fill="#0d6b63"
+          stroke="#fafcfb"
           strokeWidth={2}
         />
 
@@ -207,39 +195,39 @@ export function ForecastChart({ series, showActual, showPyTorch, showNaive }: Pr
         })}
       </svg>
 
-      <div className="mt-2 grid grid-cols-2 gap-2 rounded-xl border border-zinc-200 bg-[#141417] px-4 py-3 font-mono text-xs text-zinc-200 sm:grid-cols-5">
+      <div className="mt-2 grid grid-cols-2 gap-3 rounded-md bg-[#0f2429] px-4 py-3 font-mono text-xs text-[#c7d5d2] tabular-nums sm:grid-cols-5">
         <div>
-          <span className="block text-[10px] text-zinc-400">TIMESTAMP (UTC)</span>
+          <span className="block text-[10px] tracking-wider text-[#7f9aa0]">TIMESTAMP (UTC)</span>
           <span className="font-semibold text-white">{formatHour(activePoint.timestamp)}</span>
         </div>
         <div>
-          <span className="block text-[10px] text-zinc-400">SCENARIO FORECAST</span>
-          <span className="font-semibold text-[#f95716]">{activePoint.scenarioMw} MW</span>
+          <span className="block text-[10px] tracking-wider text-[#7f9aa0]">SCENARIO FORECAST</span>
+          <span className="font-semibold text-[#55d6c6]">{activePoint.scenarioMw} MW</span>
         </div>
         <div>
-          <span className="block text-[10px] text-zinc-400">90% CONFORMAL BAND</span>
+          <span className="block text-[10px] tracking-wider text-[#7f9aa0]">90% CONFORMAL</span>
           <span>
             {activePoint.lower90Mw} – {activePoint.upper90Mw}
           </span>
         </div>
         <div>
-          <span className="block text-[10px] text-zinc-400">TEMP / WIND</span>
+          <span className="block text-[10px] tracking-wider text-[#7f9aa0]">TEMP / WIND</span>
           <span>
             {activePoint.tempC}°C · {activePoint.wind100m} m/s
           </span>
         </div>
         <div>
-          <span className="block text-[10px] text-zinc-400">ANOMALY Z / EWMA</span>
+          <span className="block text-[10px] tracking-wider text-[#7f9aa0]">ANOMALY CHECK</span>
           <span
             className={
               activePoint.severity === "critical"
-                ? "font-semibold text-red-400"
+                ? "font-semibold text-[#f19070]"
                 : activePoint.severity === "warning"
-                  ? "font-semibold text-amber-300"
-                  : "text-emerald-400"
+                  ? "font-semibold text-[#ecc573]"
+                  : "text-[#67d5b5]"
             }
           >
-            {activePoint.anomalyScore} ({activePoint.severity.toUpperCase()})
+            {activePoint.anomalyScore}σ ({activePoint.severity.toUpperCase()})
           </span>
         </div>
       </div>
