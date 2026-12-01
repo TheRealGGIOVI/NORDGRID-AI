@@ -6,6 +6,11 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.165-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Tests](https://img.shields.io/badge/Pytest-7%2F7%20Passing-22C55E?style=for-the-badge)
 ![TypeScript](https://img.shields.io/badge/Dashboard-React%20%2B%20TypeScript-0284C7?style=for-the-badge&logo=typescript&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/%E2%96%B6%20Live%20Demo-nordgrid--ai.vercel.app-0D6B63?style=for-the-badge&logo=vercel&logoColor=white)](https://nordgrid-ai.vercel.app)
+
+> **▶ Open the live NO1 Oslo Dispatch Workstation:** [nordgrid-ai.vercel.app](https://nordgrid-ai.vercel.app)
+
+![NORDGRID AI — NO1 Oslo Dispatch & Forecasting Workstation](docs/nordgrid_dashboard.jpg)
 
 An end-to-end **Applied Machine Learning & Deep Learning engineering platform** for day-ahead (24h+) Norwegian **NO1 (Oslo)** power grid load forecasting, **Split Conformal 90% uncertainty quantification**, physical driver explainability, **Z-score + EWMA anomaly detection**, and **Population Stability Index (PSI)** drift monitoring.
 
@@ -53,8 +58,8 @@ Evaluated with **3-fold Expanding-Window Walk-Forward Cross-Validation** (`17,54
 
 | Model | MAE (MW) | RMSE (MW) | MAPE (%) | R² | Conformal Cov@90% | Interval Width (MW) | Inference / 1k rows |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **PyTorch TemporalNet** | **106.16** | **133.80** | **2.44%** | 0.9538 | **93.1%** | **±320.4** (`640.7`) | 5.64 ms |
-| **LightGBM** | 123.90 | 156.28 | 2.82% | **0.9415** | **92.5%** | ±412.4 (`824.7`) | 14.95 ms |
+| **PyTorch TemporalNet** | **106.16** | **133.80** | **2.44%** | **0.9538** | **93.1%** | **±320.4** (`640.7`) | 5.64 ms |
+| **LightGBM** | 123.90 | 156.28 | 2.82% | 0.9415 | **92.5%** | ±412.4 (`824.7`) | 14.95 ms |
 | **Ridge Regression** | 151.24 | 189.63 | 3.47% | 0.9100 | **91.7%** | ±335.1 (`670.2`) | 2.40 ms |
 | **Seasonal Naïve (`t-168h`)** | 382.71 | 500.93 | 8.37% | 0.4611 | 86.7% | ±1213.1 (`2426.1`) | 0.07 ms |
 
